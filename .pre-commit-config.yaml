@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/betterleaks/betterleaks
-    rev: v8.21.0
+    rev: v1.4.1
     hooks:
       - id: betterleaks
 
