@@ -1,0 +1,25 @@
+# ai-lab local vector DB — ChromaDB for the Week 1 RAG seed (seed_rag.py).
+# Persists to ./chroma (git-ignored). Start: `docker compose up -d`.
+services:
+  chromadb:
+    image: chromadb/chroma:0.6.3
+    container_name: ai-lab-chromadb
+    ports:
+      # host:container. Chroma listens on 8000 inside the container.
+      # NOTE: `mkdocs serve` also defaults to 8000 — don't run both at once,
+      # or change the host port here to e.g. "8001:8000".
+      - "8000:8000"
+    volumes:
+      # Bind-mount so the data is visible on disk and matches the `chroma/`
+      # entry already in .gitignore. (0.5.5+ persists to /data.)
+      - ./chroma:/data
+    environment:
+      - IS_PERSISTENT=TRUE
+      - ANONYMIZED_TELEMETRY=FALSE
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v2/heartbeat')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

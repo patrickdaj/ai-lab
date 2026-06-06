@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bench"]
+
+[project]
+name = "ai-lab"
+version = "0.1.0"
+description = "Week 1 local AI stack — benchmarking, RAG seed, MCP tool"
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb==0.6.3",        # must match the pinned docker-compose image
+    "httpx>=0.27",             # HTTP client — Ollama API calls in bench/run.py
+    "ollama>=0.4",             # Python client for local Ollama models + embeddings
+    "anthropic>=0.40",         # Claude — for the hosted-model half of the hybrid pattern
+    "mcp[cli]>=1.0",           # MCP server SDK (Week 1 firewall tool)
+]
+
+[project.scripts]
+bench = "bench.run:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[tool.uv]
+package = true
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
