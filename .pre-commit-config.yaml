@@ -3,4 +3,7 @@ repos:
     rev: v1.4.1
     hooks:
       - id: betterleaks
-
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.21.2
+    hooks:
+      - id: gitleaks
