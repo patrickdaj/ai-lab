@@ -16,6 +16,7 @@ dependencies = [
     "ollama>=0.4",             # Python client for local Ollama models + embeddings
     "anthropic>=0.40",         # Claude — for the hosted-model half of the hybrid pattern
     "mcp[cli]>=1.0",           # MCP server SDK (Week 1 firewall tool)
+    "fastmcp>=2.0",            # higher-level MCP server framework (mcp_firewall/)
 ]
 
 [project.scripts]
