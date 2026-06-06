@@ -14,6 +14,8 @@ services:
     environment:
       - CONFIGS_DIR=/configs
       - PORT=8000
+      - CHROMA_URL=http://chromadb:8000
+      - OLLAMA_URL=http://host.docker.internal:11434
     restart: unless-stopped
     healthcheck:
       # SSE keeps connections open; check the TCP port is listening instead

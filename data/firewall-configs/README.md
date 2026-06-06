@@ -1,4 +1,4 @@
-# Meridian Financial Services — Firewall Config Corpus
+# Meridian Financial Services (fictional) — Firewall Config Corpus
 
 Fictional company used as the RAG seed corpus for the MCP firewall tool (Week 1).
 All IPs, hostnames, and keys are fabricated. Configs are PAN-OS set-command format.
@@ -7,7 +7,7 @@ All IPs, hostnames, and keys are fabricated. Configs are PAN-OS set-command form
 
 ## Company Overview
 
-**Meridian Financial Services** — payment processing, wealth management, brokerage.
+**Meridian Financial Services** *(fictional)* — payment processing, wealth management, brokerage.
 ~1,200 employees. PCI-DSS, SOX, and GLBA compliance requirements.
 
 ---
